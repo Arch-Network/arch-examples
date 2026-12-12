@@ -4,7 +4,7 @@ version.workspace = true
 edition = "2021"
 
 [dependencies]
-arch_program = "0.13.2"
+arch_program = "0.13.3"
 
 borsh = { version = "1.4.0", features = ["derive"] }
 
