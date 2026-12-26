@@ -5,15 +5,13 @@ use arch_program::{
         TxOut,
     },
     entrypoint,
-    input_to_sign::InputToSign,
     instruction::Instruction,
     msg,
     program::{
-        get_account_script_pubkey, get_bitcoin_block_height, get_clock, invoke, next_account_info,
+        get_bitcoin_block_height, get_clock, invoke, next_account_info,
     },
     program_error::ProgramError,
     pubkey::Pubkey,
-    transaction_to_sign::TransactionToSign,
     utxo::UtxoMeta,
 };
 use borsh::{BorshDeserialize, BorshSerialize};
