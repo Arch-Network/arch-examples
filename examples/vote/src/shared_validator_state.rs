@@ -49,7 +49,6 @@ pub(crate) mod shared_validator_state_tests {
                     &user_pubkey,
                     &bootnode_compressed_pubkey,
                     &[],
-                    &[],
                 );
             }
         }
@@ -60,14 +59,12 @@ pub(crate) mod shared_validator_state_tests {
         user_keypair: &Keypair,
         user_pubkey: &Pubkey,
         bootnode_pubkey: &[u8; 33],
-        serialized_pubkey_package: &[u8],
         whitelist: &[[u8; 33]],
     ) {
         let shared_validator_account_pubkey = Pubkey(SHARED_VALIDATOR_DATA_ACCOUNT_ID);
         let shared_validator_staging_pubkey = Pubkey(SHARED_VALIDATOR_STAGING_ACCOUNT_ID);
-        let serialized_state = SharedValidatorState::new(
+        let serialized_state = SharedValidatorState::from_whitelist(
             bootnode_pubkey.to_vec(),
-            serialized_pubkey_package.to_vec(),
             whitelist.iter().map(|pubkey| pubkey.to_vec()).collect(),
         )
         .serialize();
@@ -104,9 +101,8 @@ pub(crate) mod shared_validator_state_tests {
 
         assert_eq!(
             shared_validator_account,
-            SharedValidatorState::new(
+            SharedValidatorState::from_whitelist(
                 bootnode_pubkey.to_vec(),
-                serialized_pubkey_package.to_vec(),
                 whitelist.iter().map(|p| p.to_vec()).collect(),
             )
         );
